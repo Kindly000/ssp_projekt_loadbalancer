@@ -116,8 +116,9 @@ def send_udp_flow(
         sock.close()
         elapsed = time.monotonic() - start_time
         print(
-            f"[DONE][UDP] flow={flow_id} dst={target_ip}:{dst_port} "
-            f"dur={elapsed:.2f}s pkts={seq} sent={bytes_sent / 1e6:.2f}MB",
+            "[DONE][UDP] flow={0} dst={1}:{2} dur={3:.2f}s pkts={4} sent={5:.2f}MB".format(
+                flow_id, target_ip, dst_port, elapsed, seq, bytes_sent / 1e6
+            ),
             flush=True,
         )
 
@@ -173,7 +174,9 @@ def send_tcp_flow(
                 time.sleep(min(0.002, next_send - now))
     except OSError as err:
         print(
-            f"[WARN][TCP] flow={flow_id} connect to {target_ip}:{dst_port} failed: {err}",
+            "[WARN][TCP] flow={0} connect to {1}:{2} failed: {3}".format(
+                flow_id, target_ip, dst_port, err
+            ),
             flush=True,
         )
     finally:
@@ -181,8 +184,9 @@ def send_tcp_flow(
         if bytes_sent > 0:
             fct = time.monotonic() - start_time
             print(
-                f"[DONE][TCP] flow={flow_id} dst={target_ip}:{dst_port} "
-                f"FCT={fct:.2f}s sent={bytes_sent / 1e6:.2f}MB",
+                "[DONE][TCP] flow={0} dst={1}:{2} FCT={3:.2f}s sent={4:.2f}MB".format(
+                    flow_id, target_ip, dst_port, fct, bytes_sent / 1e6
+                ),
                 flush=True,
             )
 
@@ -268,7 +272,9 @@ def main():
     threads = []
 
     print(
-        f"[START] Cele: {targets} | Profile: {profiles} | Skala: {args.scale_rate}x | Seed: {args.seed}",
+        "[START] Cele: {0} | Profile: {1} | Skala: {2}x | Seed: {3}".format(
+            targets, profiles, args.scale_rate, args.seed
+        ),
         flush=True,
     )
     try:
