@@ -74,7 +74,7 @@ def send_udp_flow(
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sock.settimeout(0.5)
 
-    bytes_per_sec = (rate_mbps * 1_000_000.0) / 8.0
+    bytes_per_sec = (rate_mbps * 1000000.0) / 8.0
     sleep_interval = pkt_size / bytes_per_sec if bytes_per_sec > 0 else 0.01
     filler = os.urandom(max(0, pkt_size - 16))
 
