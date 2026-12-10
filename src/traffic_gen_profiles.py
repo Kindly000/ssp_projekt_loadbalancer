@@ -18,7 +18,7 @@ PROFILES = {
         "burst_off_s": (
             0.15,
             0.30,
-        ),  # Idle pause > OVS idle_timeout (triggers Flowlet re-hash)
+        ),
     },
     "video": {
         "proto": "udp",
