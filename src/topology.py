@@ -3,6 +3,7 @@ from mininet.net import Mininet
 from mininet.node import RemoteController, OVSKernelSwitch
 from mininet.cli import CLI
 from mininet.log import setLogLevel
+from mininet.link import TCLink
 import os
 
 
@@ -48,12 +49,12 @@ class MinimalThreeTierTopo(Topo):
 
         for core in (c1, c2):
             for agg in (a1, a2, a3, a4):
-                self.addLink(core, agg)
+                self.addLink(core, agg, bw=50)
 
         for agg in (a1, a2):
-            self.addLink(agg, e1)
+            self.addLink(agg, e1, bw=50)
         for agg in (a3, a4):
-            self.addLink(agg, e2)
+            self.addLink(agg, e2, bw=50)
 
         self.addLink(e1, h1)
         self.addLink(e1, h2)
@@ -73,6 +74,7 @@ if __name__ == "__main__":
         switch=OVSKernelSwitch,
         controller=lambda name: RemoteController(name, ip=ryu_ip, port=ryu_port),
         autoSetMacs=True,
+        link=TCLink,
     )
     net.start()
     CLI(net)
