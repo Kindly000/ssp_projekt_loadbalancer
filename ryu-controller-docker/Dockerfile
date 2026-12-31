@@ -20,6 +20,9 @@ iputils-ping \
 RUN pip install --upgrade "pip<24.1" "setuptools<60" "wheel<0.41" && \
     pip install "eventlet==0.33.3" "dnspython==2.2.1" "ryu==4.34"
 
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
 # Zabezpieczenie importu ALREADY_HANDLED w wsgi.py pod nowszym Werkzeug/eventlet
 # Bezpieczne dodanie fallbacku ALREADY_HANDLED z zachowaniem oryginalnego wcięcia
 RUN python - <<'EOF'
@@ -51,7 +54,9 @@ wsgi_path.write_text("".join(out), encoding="utf-8")
 print("Patched:", patched)
 EOF
 
+COPY ryu_apps/custom_switch.py /app/custom_switch.py
+
 EXPOSE 6633 6653 8080
 
 ENTRYPOINT ["ryu-manager"]
-CMD ["--verbose", "ryu.app.simple_switch_stp_13"]
+CMD ["--observe-links", "/app/custom_switch.py"]

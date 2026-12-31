@@ -2,6 +2,7 @@
 local_env/
 ryu_mininet_setup.md
 setup_ryu_proxy.ps1
+venv
 
 # Typowe smieci Pythona / edytorow
 __pycache__/
